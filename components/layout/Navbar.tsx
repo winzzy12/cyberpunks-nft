@@ -4,10 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { Menu, X, Zap, Twitter, MessageCircle, Store } from 'lucide-react'
+import { Menu, X, Zap, Twitter, MessageCircle, Store, Wallet, ChevronDown, ExternalLink, Copy, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SITE_CONFIG } from '@/lib/constants'
 import { ConnectButton } from '@rainbow-me/rainbowkit'
+import { useAccount, useChainId } from 'wagmi'
+import { base, polygon, sepolia } from 'wagmi/chains'
 
 const navLinks = [
   { name: 'Mint', href: '/mint' },
@@ -18,9 +20,15 @@ const navLinks = [
   { name: 'FAQ', href: '/faq' },
 ]
 
+const SUPPORTED_CHAINS = [base, polygon, sepolia]
+
 export default function Navbar() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { isConnected, address } = useAccount()
+  const chainId = useChainId()
+
+  const currentChain = SUPPORTED_CHAINS.find(chain => chain.id === chainId)
 
   return (
     <>
@@ -61,9 +69,25 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Connect Button */}
-            <div className="hidden md:block">
-              <ConnectButton />
+            {/* Wallet Section */}
+            <div className="hidden md:flex items-center gap-3">
+              {isConnected && address && (
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
+                  <div className="w-2 h-2 rounded-full bg-success-400 animate-pulse" />
+                  <span className="text-xs text-gray-400 font-medium">
+                    {address.slice(0, 6)}...{address.slice(-4)}
+                  </span>
+                </div>
+              )}
+              {isConnected && currentChain && (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06]">
+                  <div className="w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
+                  <span className="text-xs text-gray-400">{currentChain.name}</span>
+                </div>
+              )}
+              <div className="[&>button]:!bg-gradient-to-r [&>button]:!from-neon-blue [&>button]:!to-neon-purple [&>button]:!text-white [&>button]:!font-semibold [&>button]:!px-5 [&>button]:!py-2.5 [&>button]:!rounded-xl [&>button]:!text-sm [&>button]:!border-0 [&>button]:!shadow-lg [&>button]:!shadow-neon-blue/25 [&>button]:!hover:shadow-neon-blue/40 [&>button]:!transition-all [&>button]:!duration-300">
+                <ConnectButton />
+              </div>
             </div>
 
             {/* Mobile Menu Toggle */}
@@ -106,8 +130,30 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              
+              {/* Wallet Info Mobile */}
+              {isConnected && address && (
+                <div className="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2 h-2 rounded-full bg-success-400" />
+                    <span className="text-sm text-gray-400">Connected</span>
+                  </div>
+                  <p className="text-sm text-white font-mono">
+                    {address.slice(0, 10)}...{address.slice(-6)}
+                  </p>
+                  {currentChain && (
+                    <div className="flex items-center gap-2 mt-2">
+                      <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
+                      <span className="text-xs text-gray-400">{currentChain.name}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="pt-2">
-                <ConnectButton />
+                <div className="[&>button]:!bg-gradient-to-r [&>button]:!from-neon-blue [&>button]:!to-neon-purple [&>button]:!text-white [&>button]:!font-semibold [&>button]:!px-5 [&>button]:!py-3 [&>button]:!rounded-xl [&>button]:!text-sm [&>button]:!border-0 [&>button]:!w-full">
+                  <ConnectButton />
+                </div>
               </div>
             </div>
           </motion.div>
