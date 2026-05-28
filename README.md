@@ -4,29 +4,41 @@
 
 ## Features
 
-- 🌐 **Multi-chain support** — Ethereum, Base, Polygon, Sepolia
-- 🔗 **Wallet connection** — MetaMask, WalletConnect, 100+ wallets via RainbowKit
-- 🎨 **Modern UI** — Glassmorphism, neon glow effects, smooth animations
-- 📱 **Fully responsive** — Mobile-first design
-- ⚡ **Fast performance** — Next.js 14 App Router, optimized builds
-- 🔍 **SEO optimized** — Open Graph, Twitter cards, meta tags
-- 🎭 **Smooth animations** — Framer Motion
-- 💎 **Mint functionality** — Real ethers.js mint with transaction states
+- 🔗 **Wallet Connection** — MetaMask, WalletConnect, 100+ wallets via RainbowKit
+- 🌐 **Multi-chain** — Ethereum, Base, Polygon, Sepolia
+- 💎 **NFT Minting** — Real ethers.js integration with transaction states
+- 📊 **Live Stats** — Total supply, remaining, price updates from contract
+- ⚡ **Smooth UX** — Loading spinners, success/error notifications, network switching
+- 🎨 **Premium UI** — Glassmorphism, neon glow, smooth animations
+- 📱 **Fully Responsive** — Mobile-first design
+- 🔍 **SEO Optimized** — Open Graph, Twitter cards, meta tags
+
+## Wallet Connection UI
+
+### Navbar
+- **Desktop**: Gradient connect button + wallet status badge + network badge
+- **Mobile**: Full wallet info panel in slide-out menu
+
+### Mint Page
+- **Wallet Status Card**: Shows connection state, address, network
+- **Network Badge**: Green for supported, red for unsupported
+- **Switch Button**: One-click network switching
+- **Error Handling**: Clear error messages for failed transactions
 
 ## Tech Stack
 
 - **Framework:** Next.js 14 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS 3.4
-- **Web3:** wagmi + viem + RainbowKit
+- **Web3:** wagmi + viem + RainbowKit + ethers.js
 - **Animations:** Framer Motion
 - **Icons:** Lucide React
 
 ## Pages
 
 - `/` — Landing page with Hero, Mint, Collection, Roadmap, About, Team, FAQ
-- `/mint` — Dedicated mint page
-- `/collection` — NFT gallery
+- `/mint` — Dedicated mint page with wallet connection UI
+- `/collection` — NFT gallery with rarity badges
 - `/roadmap` — Project timeline
 - `/about` — Project story and utilities
 - `/team` — Team members
